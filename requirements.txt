@@ -1,0 +1,14 @@
+# Install a matching torch/torchvision build for your CUDA environment first.
+# Dependency inventory; versions have not been validated as a release environment.
+torch
+torchvision
+numpy
+pandas
+Pillow
+opencv-python
+scipy
+medpy
+batchgenerators
+tensorboardX
+scikit-learn
+matplotlib

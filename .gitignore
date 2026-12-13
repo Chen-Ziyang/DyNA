@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+.env
+data/
+datasets/
+models/
+logs/
+results/
+*.pth
+*.pt
+*.ckpt
+*.log
+*.writer/
+events.out.tfevents.*
