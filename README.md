@@ -3,6 +3,8 @@
 This is the official PyTorch implementation of our Pattern Recognition 2026 paper
 "[Day–Night Adaptation: A domain adaptation framework for medical image segmentation without source data](https://doi.org/10.1016/j.patcog.2026.114576)".
 
+![DyNA alternates online prompt adaptation during the day with teacher–student fine-tuning at night.](github/overview.png)
+
 ## Environment
 
 Use Python with PyTorch and a compatible CUDA installation. Install dependencies with
@@ -41,14 +43,13 @@ Each launch evaluates one source against the other target domains separately,
 resetting the model for each target. Use `SOURCE` to select each source for a full
 benchmark. Additional arguments are forwarded to Python and override defaults.
 `MODEL_ROOT`, `LOG_ROOT`, `RESULT_ROOT`, and `PYTHON` can also be set.
-Relative paths resolve from the repository root. Python no longer overrides GPU
-selection, source selection, or hyperparameters after parsing arguments.
+Relative paths resolve from the repository root.
 
-## Default parameters and verification status
+## Default Hyperparameters
 
-Defaults were checked against Section 4.2 (pp. 6–7) of the final journal
+The adaptation settings follow Section 4.2 (pp. 6–7) of the
 [paper](https://www.sciencedirect.com/science/article/pii/S0031320326015402),
-Pattern Recognition 180 (2026), 114576, using the author-provided PDF.
+Pattern Recognition 180 (2026), 114576.
 
 | Parameter | OPTIC | POLYP |
 | --- | --- | --- |
@@ -64,8 +65,6 @@ Existing parser defaults for daily test fraction are retained: 0.1 (OPTIC),
 0.2 (POLYP). The paper evaluates 0.1, 0.2 and 0.5; choose with `--Day_Test_Ratio`.
 Align_Loss and Teacher_Loss have weight 1.0. Custom weights can be supplied as JSON
 with `--self_training_loss '{"Align_Loss": 1.0, "Teacher_Loss": 1.0}'`.
-
-Full GPU experiments have not been rerun as part of release preparation.
 
 ## Citation
 
