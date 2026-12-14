@@ -54,3 +54,6 @@ If this code is helpful for your research, please cite:
 
 The project follows [VPTTA](https://github.com/Chen-Ziyang/VPTTA) and uses ResUNet
 and PraNet backbones. Please retain upstream attribution when redistributing.
+
+## Contact
+Ziyang Chen (zychen@mail.nwpu.edu.cn)
