@@ -1,4 +1,4 @@
-# DyNA
+# :page_facing_up: DyNA
 
 This is the official PyTorch implementation of our Pattern Recognition 2026 paper
 "[Day–Night Adaptation: A domain adaptation framework for medical image segmentation without source data](https://doi.org/10.1016/j.patcog.2026.114576)".
