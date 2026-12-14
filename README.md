@@ -14,7 +14,10 @@ version-locked environment. Launch scripts require Bash (Linux or WSL).
 ## Data Preparation
 
 Follow [VPTTA](https://github.com/Chen-Ziyang/VPTTA) for data preparation and source models.
-Place data under `data/Fundus` or `data/Polyp`, or set `DATASET_ROOT`.
+The split CSVs are in [data/Optic](data/Optic) and [data/Polyp](data/Polyp).
+Place the images and masks under the corresponding directory, following the
+relative paths in the `image` and `mask` columns. DyNA reads `SFDA-<target>_test.csv`.
+If you set `DATASET_ROOT`, copy the corresponding CSVs into that directory.
 
 - OPTIC domains: RIM_ONE_r3, REFUGE, ORIGA, REFUGE_Valid, Drishti_GS.
 - POLYP domains: BKAI, CVC-ClinicDB, ETIS-LaribPolypDB, Kvasir-SEG.

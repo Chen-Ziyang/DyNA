@@ -4,7 +4,13 @@ __pycache__/
 .idea/
 .vscode/
 .env
-data/
+/data/*
+!/data/Optic/
+!/data/Polyp/
+/data/*/*
+!/data/Optic/*.csv
+!/data/Polyp/*.csv
+**/*/data/
 datasets/
 models/
 logs/

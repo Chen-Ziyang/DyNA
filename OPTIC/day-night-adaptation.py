@@ -621,7 +621,7 @@ if __name__ == '__main__':
     parser.add_argument('--path_save_result', type=str, default='./OPTIC/results')
     parser.add_argument('--path_save_log', type=str, default='./OPTIC/logs')
     parser.add_argument('--model_root', type=str, default='./OPTIC/models')
-    parser.add_argument('--dataset_root', type=str, default='./data/Fundus')
+    parser.add_argument('--dataset_root', type=str, default='./data/Optic')
 
     # Cuda (default: the first available device)
     parser.add_argument('--device', type=str, default='cuda:0')
