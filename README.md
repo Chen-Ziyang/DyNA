@@ -33,7 +33,7 @@ and arrange them as follows, or set `MODEL_ROOT` to your model directory:
 ## How to Run
 
 ```bash
-DATASET_ROOT=/path/to/Fundus SOURCE=REFUGE CUDA_VISIBLE_DEVICES=0 bash DyNA_OPTIC.sh --Target_Dataset RIM_ONE_r3 --Day_Test_Ratio 0.5
+DATASET_ROOT=/path/to/Optic SOURCE=REFUGE CUDA_VISIBLE_DEVICES=0 bash DyNA_OPTIC.sh --Target_Dataset RIM_ONE_r3 --Day_Test_Ratio 0.5
 DATASET_ROOT=/path/to/Polyp  SOURCE=BKAI CUDA_VISIBLE_DEVICES=0 bash DyNA_POLYP.sh --Target_Dataset Kvasir-SEG --Day_Test_Ratio 0.5
 ```
 
