@@ -15,12 +15,9 @@ version-locked environment. Launch scripts require Bash (Linux or WSL).
 
 Follow [VPTTA](https://github.com/Chen-Ziyang/VPTTA) for data preparation and source models.
 Place data under `data/Fundus` or `data/Polyp`, or set `DATASET_ROOT`.
-Each root must contain `SFDA-<domain>_test.csv`, with `image` and `mask` columns
-containing paths relative to that root.
 
-Domains: OPTIC uses RIM_ONE_r3, REFUGE, ORIGA, REFUGE_Valid, Drishti_GS;
-POLYP uses BKAI, CVC-ClinicDB, ETIS-LaribPolypDB, Kvasir-SEG.
-Datasets and checkpoints are excluded from Git and must be provided separately.
+OPTIC domains: RIM_ONE_r3, REFUGE, ORIGA, REFUGE_Valid, Drishti_GS.
+POLYP domains: BKAI, CVC-ClinicDB, ETIS-LaribPolypDB, Kvasir-SEG.
 
 ## Pre-trained Models
 
@@ -39,37 +36,8 @@ DATASET_ROOT=/path/to/Fundus SOURCE=REFUGE CUDA_VISIBLE_DEVICES=0 bash DyNA_OPTI
 bash DyNA_POLYP.sh --Target_Dataset Kvasir-SEG --Day_Test_Ratio 0.5
 ```
 
-Each launch evaluates one source against the other target domains separately,
-resetting the model for each target. Use `SOURCE` to select each source for a full
-benchmark. Additional arguments are forwarded to Python and override defaults.
-`MODEL_ROOT`, `LOG_ROOT`, `RESULT_ROOT`, and `PYTHON` can also be set.
-Relative paths resolve from the repository root.
-
-## Default Hyperparameters
-
-The adaptation settings follow Section 4.2 (pp. 6–7) of the
-[paper](https://www.sciencedirect.com/science/article/pii/S0031320326015402),
-Pattern Recognition 180 (2026), 114576.
-
-| Parameter | OPTIC | POLYP |
-| --- | --- | --- |
-| Day optimizer / learning rate | Adam / 0.05 | Adam / 0.01 |
-| Day batch size / iterations | 1 / 1 | 1 / 1 |
-| Prompt size / memory / neighbors / warm-up | 0.01 / 40 / 16 / 5 | 0.01 / 40 / 16 / 5 |
-| Night optimizer / learning rate | SGD / 0.001 | SGD / 0.0003 |
-| Night batch size / epochs | 4 / 10 | 4 / 10 |
-| Teacher EMA | 0.995 | 0.999 |
-| Supervision filtering threshold | 0.5 | 0.5 (fixed in code) |
-
-Existing parser defaults for daily test fraction are retained: 0.1 (OPTIC),
-0.2 (POLYP). The paper evaluates 0.1, 0.2 and 0.5; choose with `--Day_Test_Ratio`.
-Align_Loss and Teacher_Loss have weight 1.0. Custom weights can be supplied as JSON
-with `--self_training_loss '{"Align_Loss": 1.0, "Teacher_Loss": 1.0}'`.
-
-## Citation
-
+## Citation ✏️
 If this code is helpful for your research, please cite:
-
 ```bibtex
 @article{chen2026dyna,
   title={Day--Night Adaptation: A domain adaptation framework for medical image segmentation without source data},
