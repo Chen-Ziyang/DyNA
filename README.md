@@ -16,8 +16,8 @@ version-locked environment. Launch scripts require Bash (Linux or WSL).
 Follow [VPTTA](https://github.com/Chen-Ziyang/VPTTA) for data preparation and source models.
 Place data under `data/Fundus` or `data/Polyp`, or set `DATASET_ROOT`.
 
-OPTIC domains: RIM_ONE_r3, REFUGE, ORIGA, REFUGE_Valid, Drishti_GS.
-POLYP domains: BKAI, CVC-ClinicDB, ETIS-LaribPolypDB, Kvasir-SEG.
+- OPTIC domains: RIM_ONE_r3, REFUGE, ORIGA, REFUGE_Valid, Drishti_GS.
+- POLYP domains: BKAI, CVC-ClinicDB, ETIS-LaribPolypDB, Kvasir-SEG.
 
 ## Pre-trained Models
 
@@ -30,10 +30,8 @@ and arrange them as follows, or set `MODEL_ROOT` to your model directory:
 ## How to Run
 
 ```bash
-bash DyNA_OPTIC.sh
-bash DyNA_POLYP.sh
-DATASET_ROOT=/path/to/Fundus SOURCE=REFUGE CUDA_VISIBLE_DEVICES=0 bash DyNA_OPTIC.sh
-bash DyNA_POLYP.sh --Target_Dataset Kvasir-SEG --Day_Test_Ratio 0.5
+DATASET_ROOT=/path/to/Fundus SOURCE=REFUGE CUDA_VISIBLE_DEVICES=0 bash DyNA_OPTIC.sh --Target_Dataset RIM_ONE_r3 --Day_Test_Ratio 0.5
+DATASET_ROOT=/path/to/Polyp  SOURCE=BKAI CUDA_VISIBLE_DEVICES=0 bash DyNA_POLYP.sh --Target_Dataset Kvasir-SEG --Day_Test_Ratio 0.5
 ```
 
 ## Citation ✏️
